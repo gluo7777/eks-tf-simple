@@ -14,3 +14,10 @@ aws eks describe-nodegroup \
   --query "nodegroup.{Status:status,Health:health}" \
   --output json
 ```
+
+Nat gateway vs load balancer
+	NAT Gateway	Load Balancer
+Direction	Outbound	Inbound
+Initiated by	Private node	External client
+Purpose	Internet access for nodes	Expose apps to users
+Knows about pods/apps	No	Yes (health checks, routing
